@@ -1,0 +1,85 @@
+
+.welcome-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+  padding: 26px 28px;
+  border-radius: 20px;
+  background: linear-gradient(135deg, #ffffff 0%, #f2f8ff 100%);
+  border: 1px solid #e9f1fd;
+  box-shadow: var(--shadow);
+  animation: fadeUp .5s ease both;
+}
+
+.banner-profile { display: flex; align-items: center; gap: 18px; }
+
+.profile-avatar {
+  width: 84px;
+  height: 84px;
+  border-radius: 50%;
+  background: #e7f0fd;
+  border: 3px solid #ffffff;
+  box-shadow: 0 8px 18px rgba(20, 60, 120, .12);
+  object-fit: cover;
+}
+
+.banner-info h1 { font-size: 26px; color: var(--navy); font-weight: 700; letter-spacing: -.3px; }
+
+.student-role {
+  font-size: 14px;
+  color: var(--blue);
+  background: var(--blue-soft);
+  display: inline-block;
+  padding: 3px 12px;
+  border-radius: 999px;
+  margin-top: 6px;
+}
+
+.student-badges { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+
+.student-badges .badge { background: #eef6ee; color: #2f7d4f; }
+.student-badges .badge:last-child { background: #eef3fb; color: #3b5f8a; }
+
+.banner-actions { display: flex; gap: 10px; }
+
+.dashboard-columns {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  gap: 20px;
+}
+
+.dashboard-card { padding: 20px 22px; }
+
+.task-preview-list { display: flex; flex-direction: column; gap: 10px; }
+
+.task-preview-list > * {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 14px;
+  border: 1px solid #eef4fd;
+  border-radius: 12px;
+  background: #fbfdff;
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+
+.task-preview-list > *:hover { transform: translateX(3px); box-shadow: var(--shadow-sm); }
+
+.task-preview-list strong,
+.task-preview-list .task-title { color: var(--navy); font-weight: 600; font-size: 14.5px; }
+
+.task-preview-list .task-date,
+.task-preview-list small { color: var(--muted); font-size: 12.5px; }
+
+#add-exam-form {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 16px;
+  align-items: end;
+}
+
+#add-exam-form .form-actions { grid-column: 1 / -1; }
+

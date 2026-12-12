@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="StudyFlow Logo">
+  <defs>
+    <linearGradient id="capGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#3b82f6"/>
+      <stop offset="100%" stop-color="#1d4ed8"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="14" fill="#eff6ff"/>
+  <polygon points="32,14 58,26 32,38 6,26" fill="url(#capGrad)"/>
+  <path d="M18,32 v11 c0,5 6.3,9 14,9 s14-4 14-9 V32 l-14,6.5 Z" fill="#1e40af"/>
+  <line x1="52" y1="29" x2="52" y2="45" stroke="#2563eb" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="52" cy="46" r="3" fill="#60a5fa"/>
+</svg>

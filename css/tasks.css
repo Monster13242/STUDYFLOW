@@ -1,0 +1,93 @@
+.filter-bar { display: flex; }
+
+.filter-tabs {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  background: #ffffff;
+  padding: 8px;
+  border-radius: 999px;
+  box-shadow: var(--shadow-sm);
+  border: 1px solid #eef4fd;
+}
+
+.filter-tab {
+  display: inline-block;
+  padding: 9px 20px;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--muted);
+  text-decoration: none;
+  transition:
+    background-color .28s var(--ease-smooth),
+    color .28s var(--ease-smooth),
+    transform .25s var(--ease-smooth),
+    border-radius .35s var(--ease-smooth);
+}
+
+.filter-tab:hover {
+  background: #f2f7ff;
+  color: var(--blue);
+  transform: translateY(-1px);
+}
+
+.filter-tab.active {
+  background: var(--blue);
+  color: #ffffff;
+  box-shadow: 0 6px 14px rgba(27, 99, 200, .25);
+}
+
+.tasks-table td:first-child,
+.tasks-table th:first-child { width: 56px; text-align: center; }
+
+.tasks-table input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--blue);
+  cursor: pointer;
+  transition: transform .2s var(--ease-smooth);
+}
+
+.tasks-table input[type="checkbox"]:checked { transform: scale(1.1); }
+
+.task-name,
+.tasks-table .task-title { font-weight: 600; color: var(--navy); transition: color .2s ease; }
+
+.task-subject,
+.tasks-table .task-subject-name { display: block; font-size: 12.5px; color: var(--muted); font-weight: 400; }
+
+.status,
+.status-badge {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  background: #eef3fb;
+  color: #3b5f8a;
+  transition: transform .25s var(--ease-smooth);
+}
+
+.status-completed,
+.status-badge.completed { background: #d9f2e4; color: #1e7a4d; }
+
+.status-progress,
+.status-badge.in-progress { background: #fcecd5; color: #b06a12; }
+
+#new-task-form {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 16px;
+  align-items: end;
+}
+
+#new-task-form .form-actions { grid-column: 1 / -1; }
+
+#new-task-form .form-group:nth-of-type(3) { grid-column: 1 / -1; }
+
+@media (max-width: 600px) {
+  .filter-tabs { border-radius: 16px; width: 100%; }
+}

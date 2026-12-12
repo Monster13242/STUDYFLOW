@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Home - StudyFlow</title>
+  <link rel="stylesheet" href="css/common.css">
+  <link rel="stylesheet" href="css/home.css">
+</head>
+<body id="top" class="app-page home-page">
+  <div class="app-layout">
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar" aria-label="Sidebar Navigation">
+      <div class="sidebar-brand">
+        <a href="index.html" class="brand-link">
+          <img src="assets/images/logo.svg" alt="StudyFlow Logo" width="32" height="32">
+          <span>STUDYFLOW</span>
+        </a>
+      </div>
+
+      <nav class="sidebar-nav" aria-label="Main Menu">
+        <ul>
+          <li><a href="index.html" class="active" aria-current="page">Home</a></li>
+          <li><a href="subjects.html">Subjects</a></li>
+          <li><a href="tasks.html">My Tasks</a></li>
+          <li><a href="calendar.html">Calendar</a></li>
+          <li><a href="profile.html">Profile</a></li>
+          <li><a href="about.html">About</a></li>
+        </ul>
+      </nav>
+
+      <div class="sidebar-footer">
+        <a href="php/logout.php" class="logout-link">Logout</a>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <div class="main-wrapper">
+      <header class="top-header">
+        <div class="header-date-wrap">
+          <span class="date-label">Current Date:</span>
+          <!-- Dynamic date target for JavaScript or PHP -->
+          <time id="current-date" datetime=""></time>
+        </div>
+
+        <nav class="section-anchors" aria-label="Page Sections">
+          <a href="#stats-overview">Stats</a>
+          <a href="#upcoming-exams">Upcoming Exams</a>
+          <a href="#add-exam-section">Add Exam</a>
+          <a href="#my-tasks-preview">My Tasks</a>
+        </nav>
+
+        <div class="header-actions">
+          <a href="profile.html" class="header-avatar-link">
+            <img src="assets/images/avatar-ahmed.svg" alt="User Profile" width="36" height="36" id="header-user-avatar">
+          </a>
+        </div>
+      </header>
+
+      <main class="main-content">
+        <!-- Student Profile Banner (Populated dynamically from USERS) -->
+        <section class="welcome-banner" aria-labelledby="student-name">
+          <div class="banner-profile">
+            <img src="assets/images/avatar-ahmed.svg" alt="Student Profile Avatar" width="84" height="84" class="profile-avatar" id="student-avatar">
+            <div class="banner-info">
+              <h1 id="student-name"></h1>
+              <p id="student-major" class="student-role"></p>
+              <div class="student-badges">
+                <span id="student-faculty" class="badge"></span>
+                <span id="student-university" class="badge"></span>
+              </div>
+            </div>
+          </div>
+          <div class="banner-actions">
+            <a href="profile.html#edit-profile" class="btn-primary">Edit Profile</a>
+          </div>
+        </section>
+
+        <!-- Summary Statistics (Calculated dynamically from SUBJECTS & TASKS) -->
+        <section id="stats-overview" class="stats-grid" aria-label="Academic Summary">
+          <div class="stat-card">
+            <div class="stat-icon" aria-hidden="true">
+              <img src="assets/images/logo.svg" alt="" width="36" height="36">
+            </div>
+            <div class="stat-details">
+              <span class="stat-label">Subjects</span>
+              <strong id="stat-subjects-count" class="stat-value">0</strong>
+            </div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-details">
+              <span class="stat-label">Tasks</span>
+              <strong id="stat-tasks-count" class="stat-value">0</strong>
+            </div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-details">
+              <span class="stat-label">Completion Rate</span>
+              <strong id="stat-completion-rate" class="stat-value">0%</strong>
+            </div>
+          </div>
+        </section>
+
+        <!-- Dashboard Columns -->
+        <div class="dashboard-columns">
+          <!-- Upcoming Exams (Populated dynamically from EXAMS linked to SUBJECTS) -->
+          <section id="upcoming-exams" class="dashboard-card" aria-labelledby="exams-heading">
+            <div class="card-header">
+              <h2 id="exams-heading">Upcoming Exams</h2>
+              <div class="card-header-actions">
+                <a href="#add-exam-section" class="btn-secondary">+ Add Exam</a>
+                <a href="calendar.html" class="view-all-link">View All &rarr;</a>
+              </div>
+            </div>
+
+            <div class="table-wrapper">
+              <table>
+                <caption>Upcoming Exams by Subject</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Subject</th>
+                    <th scope="col">Exam Name</th>
+                    <th scope="col">Exam Date</th>
+                    <th scope="col">Exam Hour</th>
+                    <th scope="col">Time Left</th>
+                  </tr>
+                </thead>
+                <tbody id="upcoming-exams-body"></tbody>
+              </table>
+            </div>
+          </section>
+
+          <!-- My Tasks Preview (Populated dynamically from TASKS) -->
+          <section id="my-tasks-preview" class="dashboard-card" aria-labelledby="tasks-preview-heading">
+            <div class="card-header">
+              <h2 id="tasks-preview-heading">My Tasks</h2>
+              <div class="card-header-actions">
+                <a href="tasks.html#new-task-section" class="btn-secondary">+ New Task</a>
+                <a href="tasks.html" class="view-all-link">View All &rarr;</a>
+              </div>
+            </div>
+
+            <div id="home-tasks-list" class="task-preview-list"></div>
+          </section>
+        </div>
+
+        <!-- Add Upcoming Exam Form (User enters exams linked to their Subjects) -->
+        <section id="add-exam-section" class="dashboard-card" aria-labelledby="add-exam-heading">
+          <div class="card-header">
+            <h2 id="add-exam-heading">Add Upcoming Exam</h2>
+          </div>
+
+          <form id="add-exam-form" action="#" method="post">
+            <div class="form-group">
+              <label for="exam-subject">Subject</label>
+              <!-- Options populated dynamically from user's SUBJECTS -->
+              <select id="exam-subject" name="subject_id" required>
+                <option value="">Select Subject</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="exam-name">Exam Name</label>
+              <input type="text" id="exam-name" name="exam_name" placeholder="Enter exam name" required>
+            </div>
+
+            <div class="form-group">
+              <label for="exam-date">Exam Date</label>
+              <input type="date" id="exam-date" name="exam_date" required>
+            </div>
+
+            <div class="form-group">
+              <label for="exam-hour">Exam Hour</label>
+              <input type="time" id="exam-hour" name="exam_hour" required>
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" class="btn-primary">Save Exam</button>
+            </div>
+          </form>
+        </section>
+      </main>
+
+      <footer class="app-footer">
+        <p>&copy; 2026 StudyFlow Student Task Manager | <a href="about.html">About</a> </p>
+      </footer>
+    </div>
+  </div>
+
+  <script src="js/index.js" defer></script>
+</body>
+</html>

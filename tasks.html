@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Tasks - StudyFlow</title>
+  <link rel="stylesheet" href="css/common.css">
+  <link rel="stylesheet" href="css/tasks.css">
+</head>
+<body id="top" class="app-page tasks-page">
+  <div class="app-layout">
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar" aria-label="Sidebar Navigation">
+      <div class="sidebar-brand">
+        <a href="index.html" class="brand-link">
+          <img src="assets/images/logo.svg" alt="StudyFlow Logo" width="32" height="32">
+          <span>STUDYFLOW</span>
+        </a>
+      </div>
+
+      <nav class="sidebar-nav" aria-label="Main Menu">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="subjects.html">Subjects</a></li>
+          <li><a href="tasks.html" class="active" aria-current="page">My Tasks</a></li>
+          <li><a href="calendar.html">Calendar</a></li>
+          <li><a href="profile.html">Profile</a></li>
+          <li><a href="about.html">About</a></li>
+        </ul>
+      </nav>
+
+      <div class="sidebar-footer">
+        <a href="php/logout.php" class="logout-link">Logout</a>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <div class="main-wrapper">
+      <header class="page-header">
+        <div class="page-title-group">
+          <h1>My Tasks</h1>
+          <nav class="section-anchors" aria-label="Page Sections">
+            <a href="#task-filters">Filters</a>
+            <a href="#tasks-table-section">Task List</a>
+            <a href="#new-task-section">Add New Task</a>
+          </nav>
+        </div>
+        <div class="page-header-actions">
+          <a href="#new-task-section" class="btn-primary">+ New Task</a>
+          <a href="index.html" class="btn-secondary">Back to Home</a>
+        </div>
+      </header>
+
+      <main class="main-content">
+        <!-- Filter Tabs (Matches TASKS.Status ENUM) -->
+        <section id="task-filters" class="filter-bar" aria-label="Filter Tasks by Status">
+          <ul class="filter-tabs">
+            <li><a href="#tasks-table-section" class="filter-tab active" data-filter="all">All</a></li>
+            <li><a href="#tasks-table-section" class="filter-tab" data-filter="To Do">To Do</a></li>
+            <li><a href="#tasks-table-section" class="filter-tab" data-filter="In Progress">In Progress</a></li>
+            <li><a href="#tasks-table-section" class="filter-tab" data-filter="Completed">Completed</a></li>
+          </ul>
+        </section>
+
+        <!-- Tasks Table (Populated dynamically from TASKS) -->
+        <section id="tasks-table-section" class="card-section" aria-labelledby="tasks-list-heading">
+          <h2 id="tasks-list-heading" class="sr-only">Student Tasks List</h2>
+          <div class="table-wrapper">
+            <table class="tasks-table">
+              <caption>Student Tasks and Deadlines</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Done</th>
+                  <th scope="col">Task &amp; Subject</th>
+                  <th scope="col">Status</th>
+                  <th scope="col">Priority</th>
+                  <th scope="col">Due Date</th>
+                  <th scope="col">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="tasks-table-body"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- New Task Form (User enters TASKS data) -->
+        <section id="new-task-section" class="card-section" aria-labelledby="new-task-heading">
+          <h2 id="new-task-heading">Create New Task</h2>
+          <form id="new-task-form" action="#" method="post">
+            <div class="form-group">
+              <label for="new-task-title">Task Name</label>
+              <input type="text" id="new-task-title" name="task_name" placeholder="Enter task name" maxlength="200" required>
+            </div>
+
+            <div class="form-group">
+              <label for="new-task-subject">Subject</label>
+              <!-- Options populated dynamically from user's SUBJECTS -->
+              <select id="new-task-subject" name="subject_id">
+                <option value="">Select Subject (Optional)</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="new-task-description">Description</label>
+              <textarea id="new-task-description" name="description" rows="3" placeholder="Enter task description (optional)"></textarea>
+            </div>
+
+            <div class="form-group">
+              <label for="new-task-priority">Priority</label>
+              <select id="new-task-priority" name="priority" required>
+                <option value="Low">Low</option>
+                <option value="Medium" selected>Medium</option>
+                <option value="High">High</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="new-task-status">Status</label>
+              <select id="new-task-status" name="status" required>
+                <option value="To Do" selected>To Do</option>
+                <option value="In Progress">In Progress</option>
+                <option value="Completed">Completed</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="new-task-date">Due Date</label>
+              <input type="date" id="new-task-date" name="due_date" required>
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" class="btn-primary">Add Task</button>
+            </div>
+          </form>
+        </section>
+      </main>
+
+      <footer class="app-footer">
+        <p>&copy; 2026 StudyFlow Student Task Manager | <a href="index.html">Home</a> | <a href="#top">Back to Top</a></p>
+      </footer>
+    </div>
+  </div>
+
+  <script src="js/tasks.js" defer></script>
+</body>
+</html>

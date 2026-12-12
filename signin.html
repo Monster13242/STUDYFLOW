@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign In - StudyFlow</title>
+  <link rel="stylesheet" href="css/signin.css">
+</head>
+<body id="top" class="auth-page signin-page">
+  <header class="auth-topbar">
+    <nav class="top-nav" aria-label="Primary Navigation">
+      <a href="index.html" class="brand-link">
+        <img src="assets/images/logo.svg" alt="StudyFlow Logo" width="32" height="32">
+        <span>STUDYFLOW</span>
+      </a>
+    </nav>
+  </header>
+
+  <main class="auth-container">
+    <div class="auth-card">
+      <!-- Left Brand Panel -->
+      <section class="auth-brand-panel" aria-labelledby="brand-heading">
+        <div class="brand-logo-wrap">
+          <img src="assets/images/logo.svg" alt="StudyFlow Graduation Cap" width="56" height="56">
+          <h1 id="brand-heading">STUDYFLOW</h1>
+        </div>
+        <p class="brand-tagline">Focus, Plan, and Succeed</p>
+        <div class="brand-illustration">
+          <img src="assets/images/study-illustration.svg" alt="Graduation cap on stacked books" width="240" height="195">
+        </div>
+        <div class="auth-quick-anchors">
+          <a href="#signin-form-section">Sign In Form</a>
+          
+        </div>
+      </section>
+
+      <!-- Right Form Panel -->
+      <section id="signin-form-section" class="auth-form-panel" aria-labelledby="signin-title">
+        <div class="form-header">
+          <h2 id="signin-title">Welcome to StudyFlow</h2>
+          <p>Sign in to continue your journey</p>
+        </div>
+
+        <form id="signin-form" class="auth-form" action="index.html" method="post">
+          <div class="form-group">
+            <label for="signin-email">&#9993;Email Address</label>
+            <input
+              type="email"
+              id="signin-email"
+              name="email"
+              placeholder="Email Address"
+              autocomplete="email"
+              required
+            >
+          </div>
+
+          <div class="form-group">
+            <label for="signin-password"><span style="color: #000000;">&#128274;&#xFE0E;</span>Password</label>
+            <input
+              type="password"
+              id="signin-password"
+              name="password"
+              placeholder="Password"
+              autocomplete="current-password"
+              required
+            >
+          </div>
+
+          <div class="form-options">
+            <label class="remember-label" for="remember-me">
+              <input type="checkbox" id="remember-me" name="remember_me">
+              <span>Remember me</span>
+            </label>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" class="btn-primary">Sign In</button>
+          </div>
+        </form>
+
+        <div class="auth-switch">
+          <p>Don't have an account? <a href="signup.html">Register</a></p>
+        </div>
+      </section>
+    </div>
+
+
+  </main>
+
+  <footer class="site-footer">
+    <p>&copy; 2026 StudyFlow</p>
+  </footer>
+
+  <script src="js/signin.js" defer></script>
+</body>
+</html>

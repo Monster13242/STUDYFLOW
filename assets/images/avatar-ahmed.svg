@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" role="img" aria-label="Ahmed Hassan Avatar">
+  <circle cx="60" cy="60" r="60" fill="#dbeafe"/>
+  <path d="M24 114 c4-22 20-32 36-32 s32 10 36 32" fill="#2563eb"/>
+  <rect x="52" y="68" width="16" height="16" rx="6" fill="#f3c6a5"/>
+  <circle cx="60" cy="50" r="22" fill="#fbd3b6"/>
+  <path d="M38 46 c0-16 10-24 22-24 s22 8 22 24 c-4-8-12-12-22-12 s-18 4-22 12 Z" fill="#1e293b"/>
+  <circle cx="52" cy="50" r="2.5" fill="#1e293b"/>
+  <circle cx="68" cy="50" r="2.5" fill="#1e293b"/>
+  <path d="M53 60 q7 5 14 0" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round"/>
+</svg>

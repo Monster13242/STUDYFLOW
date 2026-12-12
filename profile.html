@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Profile - StudyFlow</title>
+  <link rel="stylesheet" href="css/common.css">
+  <link rel="stylesheet" href="css/profile.css">
+</head>
+<body id="top" class="app-page profile-page">
+  <div class="app-layout">
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar" aria-label="Sidebar Navigation">
+      <div class="sidebar-brand">
+        <a href="index.html" class="brand-link">
+          <img src="assets/images/logo.svg" alt="StudyFlow Logo" width="32" height="32">
+          <span>STUDYFLOW</span>
+        </a>
+      </div>
+
+      <nav class="sidebar-nav" aria-label="Main Menu">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="subjects.html">Subjects</a></li>
+          <li><a href="tasks.html">My Tasks</a></li>
+          <li><a href="calendar.html">Calendar</a></li>
+          <li><a href="profile.html" class="active" aria-current="page">Profile</a></li>
+          <li><a href="about.html">About</a></li>
+        </ul>
+      </nav>
+
+      <div class="sidebar-footer">
+        <a href="php/logout.php" class="logout-link">Logout</a>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <div class="main-wrapper">
+      <header class="page-header">
+        <div class="page-title-group">
+          <h1>Profile</h1>
+          <nav class="section-anchors" aria-label="Page Sections">
+            <a href="#personal-info">Personal Info</a>
+            <a href="#profile-stats">Statistics</a>
+            <a href="#edit-profile">Edit Profile</a>
+          </nav>
+        </div>
+        <div class="page-header-actions">
+          <a href="#edit-profile" class="btn-primary">Edit Profile</a>
+          <a href="index.html" class="btn-secondary">Back to Home</a>
+        </div>
+      </header>
+
+      <main class="main-content">
+        <div class="profile-layout">
+          <!-- Left Profile Card (Populated dynamically from USERS) -->
+          <section class="profile-summary-card" aria-labelledby="profile-student-name">
+            <div class="avatar-wrapper">
+              <img src="assets/images/avatar-ahmed.svg" alt="Student Profile Avatar" width="120" height="120" id="profile-avatar-img">
+            </div>
+            <h2 id="profile-student-name"></h2>
+            <p id="profile-student-major" class="student-subtitle"></p>
+
+            <div class="avatar-upload-wrap">
+              <label for="avatar-file-input" class="btn-primary">Change Avatar</label>
+              <input type="file" id="avatar-file-input" name="avatar" accept="image/*" hidden>
+            </div>
+
+            <div class="mini-stats">
+              <div class="mini-stat-item">
+                <strong id="mini-stat-subjects">0</strong>
+                <span>Subjects</span>
+              </div>
+              <div class="mini-stat-item">
+                <strong id="mini-stat-tasks">0</strong>
+                <span>Tasks</span>
+              </div>
+            </div>
+          </section>
+
+          <!-- Right Details Column -->
+          <div class="profile-details-column">
+            <!-- Personal Information (Populated dynamically from USERS) -->
+            <section id="personal-info" class="card-section" aria-labelledby="personal-info-heading">
+              <h2 id="personal-info-heading">Personal Information</h2>
+              <div class="table-wrapper">
+                <table>
+                  <caption>Student Account Details</caption>
+                  <tbody>
+                    <tr>
+                      <th scope="row">Full Name</th>
+                      <td id="info-fullname"></td>
+                    </tr>
+                    <tr>
+                      <th scope="row">University Email</th>
+                      <td id="info-email"></td>
+                    </tr>
+                    <tr>
+                      <th scope="row">University</th>
+                      <td id="info-university"></td>
+                    </tr>
+                    <tr>
+                      <th scope="row">Faculty</th>
+                      <td id="info-faculty"></td>
+                    </tr>
+                    <tr>
+                      <th scope="row">Academic Year</th>
+                      <td id="info-academic-year"></td>
+                    </tr>
+                    <tr>
+                      <th scope="row">Major</th>
+                      <td id="info-major"></td>
+                    </tr>
+                    <tr>
+                      <th scope="row">Minor</th>
+                      <td id="info-minor"></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </section>
+
+            <!-- Statistics (Calculated dynamically from SUBJECTS & TASKS) -->
+            <section id="profile-stats" class="card-section" aria-labelledby="stats-heading">
+              <h2 id="stats-heading">Statistics</h2>
+              <div class="stats-grid">
+                <div class="stat-card">
+                  <strong id="stat-subjects-count" class="stat-value">0</strong>
+                  <span class="stat-label">Subjects</span>
+                </div>
+                <div class="stat-card">
+                  <strong id="stat-tasks-count" class="stat-value">0</strong>
+                  <span class="stat-label">Tasks</span>
+                </div>
+                <div class="stat-card">
+                  <strong id="stat-completion-rate" class="stat-value">0%</strong>
+                  <span class="stat-label">Completion Rate</span>
+                </div>
+              </div>
+            </section>
+
+            <!-- Edit Profile Form (User enters/updates their USERS data) -->
+            <section id="edit-profile" class="card-section" aria-labelledby="edit-profile-heading">
+              <h2 id="edit-profile-heading">Edit Profile</h2>
+              <form id="edit-profile-form" action="#" method="post">
+                <div class="form-group">
+                  <label for="edit-fullname">Full Name</label>
+                  <input type="text" id="edit-fullname" name="full_name" placeholder="Enter your full name" maxlength="100" required>
+                </div>
+
+                <div class="form-group">
+                  <label for="edit-email">University Email</label>
+                  <input type="email" id="edit-email" name="email" placeholder="Enter your university email" maxlength="255" required>
+                </div>
+
+                <div class="form-group">
+                  <label for="edit-university">University</label>
+                  <input type="text" id="edit-university" name="university" placeholder="Enter your university" maxlength="150">
+                </div>
+
+                <div class="form-group">
+                  <label for="edit-faculty">Faculty</label>
+                  <input type="text" id="edit-faculty" name="faculty" placeholder="Enter your faculty" maxlength="150">
+                </div>
+
+                <div class="form-group">
+                  <label for="edit-academic-year">Academic Year</label>
+                  <input type="number" id="edit-academic-year" name="academic_year" min="1" max="7" placeholder="e.g., 1, 2, 3, 4">
+                </div>
+
+                <div class="form-group">
+                  <label for="edit-major">Major</label>
+                  <input type="text" id="edit-major" name="major" placeholder="Enter your major" maxlength="100">
+                </div>
+
+                <div class="form-group">
+                  <label for="edit-minor">Minor</label>
+                  <input type="text" id="edit-minor" name="minor" placeholder="Enter your minor (optional)" maxlength="100">
+                </div>
+
+                <div class="form-actions">
+                  <button type="submit" class="btn-primary">Save Changes</button>
+                </div>
+              </form>
+            </section>
+          </div>
+        </div>
+      </main>
+
+      <footer class="app-footer">
+        <p>&copy; 2026 StudyFlow Student Task Manager | <a href="index.html">Home</a> | <a href="#top">Back to Top</a></p>
+      </footer>
+    </div>
+  </div>
+
+  <script src="js/profile.js" defer></script>
+</body>
+</html>

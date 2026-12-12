@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Calendar - StudyFlow</title>
+  <link rel="stylesheet" href="css/common.css">
+  <link rel="stylesheet" href="css/calendar.css">
+</head>
+<body id="top" class="app-page calendar-page">
+  <div class="app-layout">
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar" aria-label="Sidebar Navigation">
+      <div class="sidebar-brand">
+        <a href="index.html" class="brand-link">
+          <img src="assets/images/logo.svg" alt="StudyFlow Logo" width="32" height="32">
+          <span>STUDYFLOW</span>
+        </a>
+      </div>
+
+      <nav class="sidebar-nav" aria-label="Main Menu">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="subjects.html">Subjects</a></li>
+          <li><a href="tasks.html">My Tasks</a></li>
+          <li><a href="calendar.html" class="active" aria-current="page">Calendar</a></li>
+          <li><a href="profile.html">Profile</a></li>
+          <li><a href="about.html">About</a></li>
+        </ul>
+      </nav>
+
+      <div class="sidebar-footer">
+        <a href="php/logout.php" class="logout-link">Logout</a>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <div class="main-wrapper">
+      <header class="page-header">
+        <div class="page-title-group">
+          <h1>Calendar</h1>
+          <nav class="section-anchors" aria-label="Page Sections">
+            <a href="#month-calendar">Monthly Grid</a>
+          </nav>
+        </div>
+        <div class="page-header-actions">
+          <a href="profile.html" class="header-avatar-link">
+            <img src="assets/images/avatar-ahmed.svg" alt="User Profile" width="36" height="36" id="header-user-avatar">
+          </a>
+        </div>
+      </header>
+
+      <main class="main-content">
+        <!-- Calendar Toolbar -->
+        <section class="calendar-toolbar" aria-label="Calendar Controls">
+          <div class="month-navigation">
+            <button type="button" id="prev-month" aria-label="Previous Month">&lt;</button>
+            <h2 id="current-month-label"></h2>
+            <button type="button" id="next-month" aria-label="Next Month">&gt;</button>
+          </div>
+
+          <div class="view-switcher" role="group" aria-label="Calendar View">
+            <button type="button" class="view-btn active" data-view="month">Month</button>
+            <button type="button" class="view-btn" data-view="week">Week</button>
+            <button type="button" class="view-btn" data-view="day">Day</button>
+          </div>
+        </section>
+
+        <!-- Monthly Calendar Table -->
+        <section id="month-calendar" class="card-section" aria-labelledby="current-month-label">
+          <div class="table-wrapper">
+            <table class="calendar-table">
+              <caption>Monthly Calendar</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Sat</th>
+                  <th scope="col">Sun</th>
+                  <th scope="col">Mon</th>
+                  <th scope="col">Tue</th>
+                  <th scope="col">Wed</th>
+                  <th scope="col">Thu</th>
+                  <th scope="col">Fri</th>
+                </tr>
+              </thead>
+              <tbody id="calendar-grid-body"></tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="js/calendar.js" defer></script>
+</body>
+</html>

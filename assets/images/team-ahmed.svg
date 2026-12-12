@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100" role="img" aria-label="Ahmed Mansour Avatar">
+  <circle cx="50" cy="50" r="50" fill="#e0f2fe"/>
+  <path d="M20 96 c4-20 16-28 30-28 s26 8 30 28" fill="#1d4ed8"/>
+  <circle cx="50" cy="42" r="18" fill="#f5cba7"/>
+  <path d="M32 38 c0-14 8-20 18-20 s18 6 18 20 c-4-6-10-9-18-9 s-14 3-18 9 Z" fill="#0f172a"/>
+  <circle cx="44" cy="42" r="2" fill="#0f172a"/>
+  <circle cx="56" cy="42" r="2" fill="#0f172a"/>
+  <path d="M44 50 q6 4 12 0" fill="none" stroke="#9a3412" stroke-width="2" stroke-linecap="round"/>
+</svg>

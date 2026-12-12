@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Create Account - StudyFlow</title>
+  <link rel="stylesheet" href="css/signup.css">
+</head>
+<body id="top" class="auth-page signup-page">
+  <header class="auth-topbar">
+    <nav class="top-nav" aria-label="Primary Navigation">
+      <a href="index.html" class="brand-link">
+        <img src="assets/images/logo.svg" alt="StudyFlow Logo" width="32" height="32">
+        <span>STUDYFLOW</span>
+      </a>
+    </nav>
+  </header>
+
+  <main class="auth-container">
+    <div class="auth-card">
+      <!-- Left Brand Panel -->
+      <section class="auth-brand-panel" aria-labelledby="signup-brand-heading">
+        <div class="brand-illustration">
+          <img src="assets/images/study-illustration.svg" alt="Graduation cap and stacked books" width="280" height="228">
+        </div>
+        <div class="brand-logo-wrap">
+          <img src="assets/images/logo.svg" alt="StudyFlow Logo" width="48" height="48">
+          <h1 id="signup-brand-heading">STUDYFLOW</h1>
+        </div>
+        <p class="brand-tagline">Learn &bull; Plan &bull; Achieve</p>
+        <div class="auth-quick-anchors">
+          <a href="#signup-form-section">Registration Form</a>
+        </div>
+      </section>
+
+      <!-- Right Form Panel -->
+      <section id="signup-form-section" class="auth-form-panel" aria-labelledby="signup-title">
+        <div class="form-header">
+          <h2 id="signup-title">Create Your Account</h2>
+        </div>
+
+        <form id="signup-form" class="auth-form" action="signin.html" method="post">
+          <div class="form-group">
+            <label for="signup-fullname">Full Name</label>
+            <input
+              type="text"
+              id="signup-fullname"
+              name="full_name"
+              placeholder="Full Name"
+              autocomplete="name"
+              required
+            >
+          </div>
+
+          <div class="form-group">
+            <label for="signup-email">Email</label>
+            <input
+              type="email"
+              id="signup-email"
+              name="university_email"
+              placeholder="Email"
+              autocomplete="email"
+              required
+            >
+          </div>
+
+          <div class="form-group">
+            <label for="signup-password">Password</label>
+            <input
+              type="password"
+              id="signup-password"
+              name="password"
+              placeholder="Password"
+              autocomplete="new-password"
+              minlength="8"
+              required
+            >
+          </div>
+
+          <div class="form-group">
+            <label for="signup-confirm-password">Confirm Password</label>
+            <input
+              type="password"
+              id="signup-confirm-password"
+              name="confirm_password"
+              placeholder="Confirm Password"
+              autocomplete="new-password"
+              minlength="8"
+              required
+            >
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" class="btn-primary">Create Account</button>
+          </div>
+        </form>
+
+        <div class="auth-switch">
+          <p>Already have an account? <a href="signin.html">Login</a></p>
+        </div>
+      </section>
+    </div>
+
+
+  </main>
+
+  <footer class="site-footer">
+    <p>&copy; 2026 StudyFlow </p>
+  </footer>
+
+  <script src="js/signup.js" defer></script>
+</body>
+</html>

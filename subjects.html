@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Subjects - StudyFlow</title>
+  <link rel="stylesheet" href="css/common.css">
+  <link rel="stylesheet" href="css/subjects.css">
+</head>
+<body id="top" class="app-page subjects-page">
+  <div class="app-layout">
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar" aria-label="Sidebar Navigation">
+      <div class="sidebar-brand">
+        <a href="index.html" class="brand-link">
+          <img src="assets/images/logo.svg" alt="StudyFlow Logo" width="32" height="32">
+          <span>STUDYFLOW</span>
+        </a>
+      </div>
+
+      <nav class="sidebar-nav" aria-label="Main Menu">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="subjects.html" class="active" aria-current="page">Subjects</a></li>
+          <li><a href="tasks.html">My Tasks</a></li>
+          <li><a href="calendar.html">Calendar</a></li>
+          <li><a href="profile.html">Profile</a></li>
+          <li><a href="about.html">About</a></li>
+        </ul>
+      </nav>
+
+      <div class="sidebar-footer">
+        <a href="php/logout.php" class="logout-link">Logout</a>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <div class="main-wrapper">
+      <header class="page-header">
+        <div class="page-title-group">
+          <h1>Subjects</h1>
+          <nav class="section-anchors" aria-label="Page Sections">
+            <a href="#subjects-grid">Courses</a>
+            <a href="#subjects-summary-table">Course Table</a>
+            <a href="#add-subject-section">Add Subject</a>
+            <a href="#lecture-materials-section">Materials</a>
+          </nav>
+        </div>
+        <div class="page-header-actions">
+          <a href="#add-subject-section" class="btn-primary">+ Add Subject</a>
+          <a href="index.html" class="btn-secondary">Back to Home</a>
+        </div>
+      </header>
+
+      <main class="main-content">
+        <!-- Search Bar -->
+        <section class="search-section" aria-label="Search Subjects">
+          <form id="subject-search-form" class="search-form" action="#" method="get">
+            <label for="subject-search" class="sr-only">Search for subjects</label>
+            <input
+              type="search"
+              id="subject-search"
+              name="q"
+              placeholder="Search for subjects..."
+            >
+            <button type="submit">Search</button>
+          </form>
+        </section>
+
+        <!-- Subject Cards Grid (Populated dynamically from SUBJECTS) -->
+        <section id="subjects-grid" class="subjects-grid" aria-label="Enrolled Subjects"></section>
+
+        <!-- Subjects Summary Table (Populated dynamically from SUBJECTS & TASKS) -->
+        <section id="subjects-summary-table" class="card-section" aria-labelledby="summary-table-heading">
+          <h2 id="summary-table-heading">Subjects Overview</h2>
+          <div class="table-wrapper">
+            <table>
+              <caption>Enrolled Subjects Details</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Subject Name</th>
+                  <th scope="col">Instructor</th>
+                  <th scope="col">Credit Hours</th>
+                  <th scope="col">Section Type</th>
+                  <th scope="col">Completion</th>
+                  <th scope="col">Tasks</th>
+                  <th scope="col">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="subjects-table-body"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- Add Subject Form (User enters SUBJECTS data) -->
+        <section id="add-subject-section" class="card-section" aria-labelledby="add-subject-heading">
+          <h2 id="add-subject-heading">Add New Subject</h2>
+          <form id="add-subject-form" action="#" method="post">
+            <div class="form-group">
+              <label for="subject-name">Subject Name</label>
+              <input type="text" id="subject-name" name="subject_name" placeholder="Enter subject name" maxlength="100" required>
+            </div>
+
+            <div class="form-group">
+              <label for="instructor-name">Instructor Name</label>
+              <input type="text" id="instructor-name" name="instructor_name" placeholder="Enter instructor name (optional)" maxlength="100">
+            </div>
+
+            <div class="form-group">
+              <label for="credit-hours">Credit Hours</label>
+              <input type="number" id="credit-hours" name="credit_hours" min="1" max="12" value="3" required>
+            </div>
+
+            <div class="form-group">
+              <label for="section-type">Section Type</label>
+              <select id="section-type" name="section_type" required>
+                <option value="Theoretical" selected>Theoretical</option>
+                <option value="Practical">Practical</option>
+              </select>
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" class="btn-primary">Save Subject</button>
+            </div>
+          </form>
+        </section>
+
+        <!-- Lecture Materials Section (Matches LECTURE_MATERIALS table) -->
+        <section id="lecture-materials-section" class="card-section" aria-labelledby="materials-heading">
+          <h2 id="materials-heading">Lecture Materials</h2>
+
+          <form id="upload-material-form" action="#" method="post" enctype="multipart/form-data">
+            <div class="form-group">
+              <label for="material-subject">Subject</label>
+              <select id="material-subject" name="subject_id" required>
+                <option value="">Select Subject</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="material-title">Material Title</label>
+              <input type="text" id="material-title" name="title" placeholder="Enter lecture or file title" maxlength="200" required>
+            </div>
+
+            <div class="form-group">
+              <label for="material-file">Upload File</label>
+              <input type="file" id="material-file" name="material_file" accept=".pdf,.ppt,.pptx,.doc,.docx" required>
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" class="btn-primary">Upload Material</button>
+            </div>
+          </form>
+
+          <div class="table-wrapper">
+            <table>
+              <caption>Uploaded Lecture Materials</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Subject</th>
+                  <th scope="col">Title</th>
+                  <th scope="col">File Type</th>
+                  <th scope="col">File Size</th>
+                  <th scope="col">Uploaded At</th>
+                  <th scope="col">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="materials-table-body"></tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+
+      <footer class="app-footer">
+        <p>&copy; 2026 StudyFlow</p>
+      </footer>
+    </div>
+  </div>
+
+  <script src="js/subjects.js" defer></script>
+</body>
+</html>
